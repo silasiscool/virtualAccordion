@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+  </head>
+  <body>
+    <div class="">
+      <label for="reference">Reference:</label>
+      <input type="number" name="reference" value="440" onchange="update()">
+      <label for="reference">Hz</label><br>
+      <label for="main_octave">Octave:</label>
+      <input type="number" name="main_octave" value="0" onchange="update()">
+    </div>
+    <br>
+    <div class="">
+      <label for="master">Master Volume:</label>
+      <input type="range" name="master" value="0.05" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.05</output><br>
+      <input type="checkbox" name="just" id="just">
+      <label for="just">Use Just Intonation</label><br>
+      <div id="just-controls">
+        <label for="temp-key">Key:</label>
+        <select name="temp-key" id="temp-key" onchange="update()">
+          <option value="0">A</option>
+          <option value="1">A#/Bb</option>
+          <option value="2">B</option>
+          <option value="3">C</option>
+          <option value="4">C#/Db</option>
+          <option value="5">D</option>
+          <option value="6">D#/Eb</option>
+          <option value="7">E</option>
+          <option value="8">F</option>
+          <option value="9">F#/Gb</option>
+          <option value="10">G</option>
+          <option value="11">G#/Ab</option>
+        </select>
+      </div>
+      <div id="equal-controls">
+        <label for="equal-num">Use</label>
+        <input type="number" id="equal-num" value="12">
+        <label for="equal-num">tone equal temprement</label>
+      </div><br>
+      <div id="envelope-controls">
+        <label for="attack-time">Attack Time: </label>
+        <input type="number" id="attack-time" value="5" min="0"><br>
+        <label for="decay-time">Decay Time: </label>
+        <input type="number" id="decay-time" value="100" min="0"><br>
+        <label for="sustain-level">Sustain Level: </label>
+        <input type="range" id="sustain-level" value="0.75" min="0" max="1" step="0.01" oninput="this.nextElementSibling.value = this.value"><output>0.75</output><br>
+        <label for="release-time">Release Time: </label>
+        <input type="number" id="release-time" value="100" min="0">
+      </div>
+      <input type="checkbox" id="sustain" onchange="update()">
+      <label for="sustain">Sustain Notes</label><br>
+      <br>
+
+      <input type="checkbox" id="use-vibrato">
+      <label for="use-vibrato">Use Vibrato</label><br>
+      <label for="vib-depth">Vibrato Depth: </label>
+      <input type="number" id="vib-depth" value="10"><br>
+      <label for="vib-frequency">Vibrato Frequency</label>
+      <input type="number" id="vib-frequency" value="15"><br>
+      <br>
+
+
+      <input type="checkbox" id="use-polyphony">
+      <label for="use-polyphony">Use Polyphony</label><br>
+      <label for="glide-time">Glide Time: </label>
+      <input type="number" id="glide-time" value="100">
+      <br>
+
+      <p>Harmonic Volumes:</p>
+      <label for="1">1:</label>
+      <input type="range" name="1" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <label for="2">2:</label>
+      <input type="range" name="2" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <label for="3">3:</label>
+      <input type="range" name="3" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <label for="4">4:</label>
+      <input type="range" name="4" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <label for="5">5:</label>
+      <input type="range" name="5" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <label for="6">6:</label>
+      <input type="range" name="6" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <label for="7">7:</label>
+      <input type="range" name="7" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <label for="8">8:</label>
+      <input type="range" name="8" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <label for="9">9:</label>
+      <input type="range" name="9" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <label for="10">10:</label>
+      <input type="range" name="10" value="0.5" min="0" max="1" step=".01" onchange="update()" oninput="this.nextElementSibling.value = this.value"><output>0.5</output><br>
+      <button type="button" id="randomize-harmonics">Randomize!</button>
+    </div>
+
+    <script src="virtualAccordion.js" charset="utf-8"></script>
+  </body>
+</html>
